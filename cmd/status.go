@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/mjwebb3/habito/internal/habit"
+	"github.com/mjwebb3/habito/internal/output"
 	"github.com/mjwebb3/habito/internal/store"
 	"github.com/spf13/cobra"
 )
@@ -24,9 +25,9 @@ var statusCmd = &cobra.Command{
 		today := time.Now().Format(habit.DateLayout)
 		fmt.Printf("today (%s):\n", today)
 		for _, h := range s.Habits {
-			marker := "·"
+			marker := output.Skip()
 			if h.HasDay(today) {
-				marker = "✓"
+				marker = output.Done()
 			}
 			fmt.Printf("  %s  %s\n", marker, h.ID)
 		}
