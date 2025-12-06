@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"fmt"
-	"time"
 
 	"github.com/mjwebb3/habito/internal/habit"
 	"github.com/mjwebb3/habito/internal/store"
@@ -27,7 +26,7 @@ var undoneCmd = &cobra.Command{
 		if h == nil {
 			return fmt.Errorf("no habit %q", id)
 		}
-		today := time.Now().Format(habit.DateLayout)
+		today := habit.Today()
 		if !h.HasDay(today) {
 			fmt.Printf("%s wasn't marked today, nothing to do\n", id)
 			return nil

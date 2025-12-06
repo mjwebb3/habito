@@ -2,7 +2,6 @@ package cmd
 
 import (
 	"fmt"
-	"time"
 
 	"github.com/mjwebb3/habito/internal/habit"
 	"github.com/mjwebb3/habito/internal/store"
@@ -27,7 +26,7 @@ var doneCmd = &cobra.Command{
 		if h == nil {
 			return fmt.Errorf("no habit %q (run `habito list` to see your habits)", id)
 		}
-		today := time.Now().Format(habit.DateLayout)
+		today := habit.Today()
 		if h.HasDay(today) {
 			fmt.Printf("%s already done today\n", id)
 			return nil
